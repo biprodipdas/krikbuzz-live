@@ -61,8 +61,7 @@ const generateDemoBall = async () => {
         );
 
     } catch (error) {
-        console.error("Ball simulator error:", error.message);
-
+      console.error("Ball simulator error:", error);
     } finally {
         isGenerating = false;
     }
