@@ -1,3 +1,4 @@
+
 require("dotenv").config();
 
 const http = require("http");
@@ -22,6 +23,26 @@ const httpServer = http.createServer(app);
 // Initialize WebSocket server
 initializeWebSocket(httpServer);
 
+// Ensure Demo Match exists
+async function ensureDemoMatch() {
+    const match = await prisma.match.upsert({
+        where: {
+            id: "demo"
+        },
+        update: {},
+        create: {
+            id: "demo",
+            title: "Krikbuzz Live Demo Match",
+            teamA: "India",
+            teamB: "Australia",
+            status: "LIVE",
+            venue: "Wankhede Stadium, Mumbai"
+        }
+    });
+
+    console.log("Demo match is ready:", match.id);
+}
+
 // Connect database and start server
 async function startServer() {
     try {
@@ -30,6 +51,9 @@ async function startServer() {
         console.log(
             "PostgreSQL database connected successfully!"
         );
+
+        // Create Demo Match before starting simulator
+        await ensureDemoMatch();
 
         httpServer.listen(PORT, () => {
             console.log(
@@ -42,7 +66,7 @@ async function startServer() {
 
     } catch (error) {
         console.error(
-            "Database connection failed:",
+            "Server startup failed:",
             error.message
         );
 
