@@ -13,7 +13,9 @@ export const connectMatchWebSocket = (ticket, matchId, since = 0) => {
   const wsProtocol =
     window.location.protocol === "https:" ? "wss:" : "ws:";
 
-  const wsUrl = import.meta.env.VITE_API_URL.replace(/^https?/, wsProtocol);
+ const wsUrl = import.meta.env.VITE_API_URL
+  .replace(/^https:/, "wss:")
+  .replace(/^http:/, "ws:");
 
   const ws = new WebSocket(
     `${wsUrl}/ws?ticket=${encodeURIComponent(ticket)}&matchId=${encodeURIComponent(matchId)}&since=${since}`
