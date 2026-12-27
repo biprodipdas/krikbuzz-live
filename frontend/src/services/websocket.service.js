@@ -1,3 +1,4 @@
+
 import api from "./api";
 
 // Request a temporary WebSocket ticket
@@ -9,8 +10,13 @@ export const getWebSocketTicket = async () => {
 
 // Connect to the live match WebSocket
 export const connectMatchWebSocket = (ticket, matchId, since = 0) => {
+  const wsProtocol =
+    window.location.protocol === "https:" ? "wss:" : "ws:";
+
+  const wsUrl = import.meta.env.VITE_API_URL.replace(/^https?/, wsProtocol);
+
   const ws = new WebSocket(
-    `ws://localhost:4000/ws?ticket=${encodeURIComponent(ticket)}&matchId=${encodeURIComponent(matchId)}&since=${since}`
+    `${wsUrl}/ws?ticket=${encodeURIComponent(ticket)}&matchId=${encodeURIComponent(matchId)}&since=${since}`
   );
 
   return ws;
